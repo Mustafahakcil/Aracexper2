@@ -1,0 +1,261 @@
+﻿@page "/ekspertiz-giris"
+@using System.Linq
+@using Aracexper2.Models
+@using Aracexper2.Servis
+@inject AracKayitServis KayitService
+@inject NavigationManager Navigation
+
+<div class="sayfa-baslik">
+    <h3>Araç Ekspertiz Giriş</h3>
+    <p>Araç bilgilerini gir, parça durumlarını seç ve kaydet.</p>
+</div>
+
+<div class="ekspertiz-container">
+
+    <div class="form-alani">
+        <div class="bolum-baslik">Araç Bilgileri</div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Plaka</label>
+                <input @bind="Arac.Plaka" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label>İsim Soyisim</label>
+                <input @bind="Arac.IsimSoyisim" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label>Marka</label>
+                <input @bind="Arac.Marka" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label>Model</label>
+                <input @bind="Arac.Model" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label>Renk</label>
+                <input @bind="Arac.Renk" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label>Yıl</label>
+                <input @bind="Arac.Yil" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label>Yakıt</label>
+                <input @bind="Arac.Yakit" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label>Kilometre</label>
+                <input @bind="Arac.Km" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label>Araç Tipi</label>
+                <input @bind="Arac.AracTipi" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label>Vites</label>
+                <input @bind="Arac.Vites" class="form-control" />
+            </div>
+        </div>
+
+        <div class="bolum-baslik" style="margin-top:20px;">Parça Durumları</div>
+
+        <div class="parca-liste">
+            @foreach (var parca in Parcalar)
+            {
+                <div class="parca-item">
+                    <strong>@parca.Ad</strong>
+                    <select class="form-control" @bind="parca.Durum">
+                        <option value="Orijinal">Orijinal</option>
+                        <option value="Değişen">Değişen</option>
+                        <option value="Boyalı">Boyalı</option>
+                        <option value="Lokal Boya">Lokal Boya</option>
+                        <option value="Sök Tak">Sök Tak</option>
+                    </select>
+                </div>
+            }
+        </div>
+
+        <button class="btn btn-primary mt-3" @onclick="Kaydet">Kaydı Ekle</button>
+    </div>
+
+    <div class="arac-alani">
+        <div class="arac-baslik">
+            <div>
+                <div class="bolum-baslik" style="border-bottom:none; margin-bottom:0; padding-bottom:0;">Araç Önizleme</div>
+                <small>Parçaların üzerine gelince durum bilgisi görünür.</small>
+            </div>
+
+            <div class="rozetler">
+                <span class="rozet rozet-kirmizi">Değişen</span>
+                <span class="rozet rozet-mor">Boyalı</span>
+                <span class="rozet rozet-sari">Lokal Boya</span>
+                <span class="rozet rozet-gri">Sök Tak</span>
+            </div>
+        </div>
+
+        <div class="svg-kutu">
+            <svg width="420" height="700" viewBox="0 0 420 700">
+                <!-- araç ana gövde -->
+                <rect x="120" y="20" width="180" height="620" rx="60" ry="60" fill="#d9d9d9" stroke="#222" stroke-width="2" />
+
+                <!-- ön cam -->
+                <polygon points="160,110 260,110 245,180 175,180" fill="#cfe8ff" stroke="#333" stroke-width="1" />
+
+                <!-- arka cam -->
+                <polygon points="175,480 245,480 260,550 160,550" fill="#cfe8ff" stroke="#333" stroke-width="1" />
+
+                <!-- sol ayna -->
+                <rect x="105" y="185" width="15" height="35" rx="5" fill="#666" />
+                <!-- sağ ayna -->
+                <rect x="300" y="185" width="15" height="35" rx="5" fill="#666" />
+
+                @foreach (var parca in Parcalar)
+                {
+                    <polygon points="@parca.Points"
+                             fill="@GetFill(parca.Durum)"
+                             stroke="black"
+                             stroke-width="2"
+                             style="cursor:pointer; fill-opacity:0.55;"
+                             @onmouseover="e => ShowTooltip(parca, e)"
+                             @onmouseout="HideTooltip">
+                        <title>@($"{parca.Ad} - {parca.Durum}")</title>
+                    </polygon>
+                }
+            </svg>
+
+            @if (TooltipVisible)
+            {
+                <div class="parca-tooltip" style="left:@TooltipXpx; top:@TooltipYpx;">
+                    <b>@TooltipParca</b><br />
+                    @TooltipDurum
+                </div>
+            }
+        </div>
+                @foreach (var parca in Parcalar)
+                {
+                    <polygon points="@parca.Points"
+                             fill="@GetFill(parca.Durum)"
+                             stroke="black"
+                             stroke-width="2"
+                             style="cursor:pointer; fill-opacity:0.55;"
+                             @onmouseover="e => ShowTooltip(parca, e)"
+                             @onmouseout="HideTooltip">
+                        <title>@($"{parca.Ad} - {parca.Durum}")</title>
+                    </polygon>
+                }
+            
+
+            @if (TooltipVisible)
+            {
+                <div class="parca-tooltip" style="left:@TooltipXpx; top:@TooltipYpx;">
+                    <b>@TooltipParca</b><br />
+                    @TooltipDurum
+                </div>
+            }
+        </div>
+
+        <div class="legend">
+            <div><span class="renk kutu-kirmizi"></span> Değişen</div>
+            <div><span class="renk kutu-mor"></span> Boyalı</div>
+            <div><span class="renk kutu-sari"></span> Lokal Boya</div>
+            <div><span class="renk kutu-gri"></span> Sök Tak</div>
+        </div>
+    </div>
+
+
+@code {
+    private AracBilgi Arac = new();
+
+    private List<ParcaDurum> Parcalar = new()
+    {
+        new() { Ad = "Kaput", Points = "150,40 270,40 250,90 170,90", TextX = "190", TextY = "70" },
+        new() { Ad = "Sağ Ön Çamurluk", Points = "270,55 310,55 300,120 260,110", TextX = "270", TextY = "95" },
+        new() { Ad = "Sol Ön Çamurluk", Points = "110,55 150,55 160,110 120,120", TextX = "105", TextY = "95" },
+        new() { Ad = "Ön Tampon", Points = "160,5 260,5 280,35 140,35", TextX = "185", TextY = "24" },
+        new() { Ad = "Şase", Points = "185,95 235,95 235,550 185,550", TextX = "198", TextY = "330" },
+        new() { Ad = "Tavan", Points = "160,120 260,120 260,220 160,220", TextX = "195", TextY = "175" },
+        new() { Ad = "Sağ Ön Kapı", Points = "240,230 295,230 295,320 240,320", TextX = "242", TextY = "280" },
+        new() { Ad = "Sol Ön Kapı", Points = "124,230 180,230 180,320 124,320", TextX = "126", TextY = "280" },
+        new() { Ad = "Sağ Arka Kapı", Points = "240,330 295,330 295,420 240,420", TextX = "242", TextY = "380" },
+        new() { Ad = "Sol Arka Kapı", Points = "124,330 180,330 180,420 124,420", TextX = "126", TextY = "380" },
+        new() { Ad = "Bagaj", Points = "160,560 260,560 280,620 140,620", TextX = "195", TextY = "595" },
+        new() { Ad = "Sağ Ön Direk", Points = "265,120 290,120 290,220 265,220", TextX = "268", TextY = "170" },
+        new() { Ad = "Sol Ön Direk", Points = "130,120 155,120 155,220 130,220", TextX = "108", TextY = "170" },
+        new() { Ad = "Sağ Arka Direk", Points = "265,430 290,430 290,540 265,540", TextX = "268", TextY = "490" },
+        new() { Ad = "Sol Arka Direk", Points = "130,430 155,430 155,540 130,540", TextX = "108", TextY = "490" },
+        new() { Ad = "Arka Tampon", Points = "150,625 270,625 285,655 135,655", TextX = "178", TextY = "645" }
+    };
+
+    private bool TooltipVisible = false;
+    private string TooltipParca = "";
+    private string TooltipDurum = "";
+    private string TooltipXpx = "0px";
+    private string TooltipYpx = "0px";
+
+    private void ShowTooltip(ParcaDurum parca, Microsoft.AspNetCore.Components.Web.MouseEventArgs e)
+    {
+        TooltipVisible = true;
+        TooltipParca = parca.Ad;
+        TooltipDurum = parca.Durum;
+        TooltipXpx = $"{e.OffsetX + 25}px";
+        TooltipYpx = $"{e.OffsetY + 25}px";
+    }
+
+    private void HideTooltip()
+    {
+        TooltipVisible = false;
+    }
+
+    private void Kaydet()
+    {
+        var yeniKayit = new AracKayit
+        {
+            Bilgi = new AracBilgi
+            {
+                Plaka = Arac.Plaka,
+                IsimSoyisim = Arac.IsimSoyisim,
+                Marka = Arac.Marka,
+                Model = Arac.Model,
+                Renk = Arac.Renk,
+                Yil = Arac.Yil,
+                Yakit = Arac.Yakit,
+                Km = Arac.Km,
+                AracTipi = Arac.AracTipi,
+                Vites = Arac.Vites
+            },
+            Parcalar = Parcalar.Select(x => new ParcaDurum
+            {
+                Ad = x.Ad,
+                Durum = x.Durum,
+                Points = x.Points,
+                TextX = x.TextX,
+                TextY = x.TextY
+            }).ToList()
+        };
+
+        KayitService.Ekle(yeniKayit);
+        Navigation.NavigateTo("/kayitli-araclar");
+    }
+
+    private string GetFill(string durum)
+    {
+        return durum switch
+        {
+            "Değişen" => "#dc2626",
+            "Boyalı" => "#7c3aed",
+            "Lokal Boya" => "#facc15",
+            "Sök Tak" => "#6b7280",
+            _ => "transparent"
+        };
+    }
+}

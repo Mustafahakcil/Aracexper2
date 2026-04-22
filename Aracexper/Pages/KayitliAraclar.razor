@@ -1,0 +1,83 @@
+﻿@page "/kayitli-araclar"
+@using Aracexper2.Models
+@using Aracexper2.Servis
+@inject AracKayitServis KayitService
+
+<div class="sayfa-baslik">
+    <h3>Kayıtlı Araçlar</h3>
+    <p>Eklenen ekspertiz kayıtlarını buradan görüntüleyebilirsin.</p>
+</div>
+
+@if (KayitService.Kayitlar.Count == 0)
+{
+    <div class="kayit-kart">
+        <p>Henüz kayıtlı araç yok.</p>
+    </div>
+}
+else
+{
+    @foreach (var kayit in KayitService.Kayitlar)
+    {
+        <div class="kayit-kart">
+            <div class="kayit-ust">
+                <h4>@kayit.Bilgi.Plaka - @kayit.Bilgi.Marka @kayit.Bilgi.Model</h4>
+
+                <div class="rozetler">
+                    <span class="rozet rozet-kirmizi">Değişen</span>
+                    <span class="rozet rozet-mor">Boyalı</span>
+                    <span class="rozet rozet-sari">Lokal Boya</span>
+                    <span class="rozet rozet-gri">Sök Tak</span>
+                </div>
+            </div>
+
+            <div class="ruhsat-bilgi">
+                <div class="ruhsat-item"><b>İsim Soyisim</b>@kayit.Bilgi.IsimSoyisim</div>
+                <div class="ruhsat-item"><b>Renk</b>@kayit.Bilgi.Renk</div>
+                <div class="ruhsat-item"><b>Yıl</b>@kayit.Bilgi.Yil</div>
+                <div class="ruhsat-item"><b>Yakıt</b>@kayit.Bilgi.Yakit</div>
+                <div class="ruhsat-item"><b>Kilometre</b>@kayit.Bilgi.Km</div>
+                <div class="ruhsat-item"><b>Araç Tipi</b>@kayit.Bilgi.AracTipi</div>
+                <div class="ruhsat-item"><b>Vites</b>@kayit.Bilgi.Vites</div>
+                <div class="ruhsat-item"><b>Plaka</b>@kayit.Bilgi.Plaka</div>
+            </div>
+
+            <div class="svg-kutu">
+                <svg width="420" height="700" viewBox="0 0 420 700">
+                    <rect x="110" y="20" width="200" height="620" rx="50" ry="50" fill="#dcdcdc" stroke="black" stroke-width="2" />
+
+                    @foreach (var parca in kayit.Parcalar)
+                    {
+                        <polygon points="@parca.Points"
+                                 fill="@GetFill(parca.Durum)"
+                                 stroke="black"
+                                 stroke-width="2">
+                            <title>@($"{parca.Ad} - {parca.Durum}")</title>
+                        </polygon>
+
+                        <text> x="@parca.TextX"
+                              y="@parca.TextY"
+                              font-size="10"
+                              fill="black">
+                            @parca.Ad
+                        </text>
+                    }
+                </svg>
+            </div>
+        </div>
+    }
+}
+
+@code {
+    private string GetFill(string durum)
+    {
+        return durum switch
+        {
+            "Değişen" => "#dc2626",
+            "Boyalı" => "#7c3aed",
+            "Lokal Boya" => "#facc15",
+            "Sök Tak" => "#6b7280",
+            _ => "transparent"
+        };
+    }
+
+}

@@ -1,0 +1,109 @@
+﻿<h3>Araç Ekspertiz</h3>
+
+@page "/arac"
+
+<div style="position: relative; width: 420px; margin-top:20px;">
+    <svg width="400" height="220" style="border:1px solid black; background-color:#f8f8f8;">
+
+        <!-- Araç gövdesi -->
+        <rect x="110" y="10" width="180" height="200" rx="40" ry="40" fill="#d9d9d9" stroke="black" stroke-width="2" />
+
+        @foreach (var parca in Parcalar)
+        {
+            <polygon points="@parca.Points"
+                     fill="@GetFill(parca.Durum)"
+                     stroke="black"
+                     stroke-width="2"
+                     style="cursor:pointer"
+                     @onmouseover="e => ShowInfo(parca, e)"
+                     @onmouseout="HideInfo" />
+        }
+    </svg>
+
+    @if (SelectedParca != null)
+    {
+        <div class="tooltip-box" style="left:@TooltipLeft; top:@TooltipTop;">
+            <b>@SelectedParca.Name</b><br />
+            Durum: @SelectedParca.Durum<br />
+            Açıklama: @SelectedParca.Aciklama
+        </div>
+    }
+</div>
+
+@code {
+    public class Parca
+    {
+        public string Name { get; set; } = "";
+        public string Durum { get; set; } = "";
+        public string Aciklama { get; set; } = "";
+        public string Points { get; set; } = "";
+    }
+
+    private List<Parca> Parcalar = new()
+    {
+        new Parca
+        {
+            Name = "Kaput",
+            Durum = "Boyalı",
+            Aciklama = "Kaputta boya mevcut.",
+            Points = "140,20 260,20 245,60 155,60"
+        },
+        new Parca
+        {
+            Name = "Tavan",
+            Durum = "Orijinal",
+            Aciklama = "Tavanda işlem yok.",
+            Points = "155,70 245,70 245,120 155,120"
+        },
+        new Parca
+        {
+            Name = "Bagaj",
+            Durum = "Değişmiş",
+            Aciklama = "Bagaj kapağı değişmiş.",
+            Points = "155,130 245,130 260,180 140,180"
+        },
+        new Parca
+        {
+            Name = "Sol Ön Kapı",
+            Durum = "Lokal Boyalı",
+            Aciklama = "Sol ön kapı lokal boyalı.",
+            Points = "110,70 150,70 150,120 110,120"
+        },
+        new Parca
+        {
+            Name = "Sağ Ön Kapı",
+            Durum = "Sök - Tak",
+            Aciklama = "Sağ ön kapı Sökülüp takılmış.",
+            Points = "250,70 290,70 290,120 250,120"
+        }
+    };
+
+    private Parca? SelectedParca;
+    private string TooltipLeft = "0px";
+    private string TooltipTop = "0px";
+
+    private void ShowInfo(Parca parca, Microsoft.AspNetCore.Components.Web.MouseEventArgs e)
+    {
+        SelectedParca = parca;
+        TooltipLeft = $"{e.OffsetX + 15}px";
+        TooltipTop = $"{e.OffsetY + 15}px";
+    }
+
+    private void HideInfo()
+    {
+        SelectedParca = null;
+    }
+
+    private string GetFill(string durum)
+    {
+        return durum switch
+        {
+            "Değişen" => "#dc2626",
+            "Boyalı" => "#7c3aed",
+            "Lokal Boya" => "#facc15",
+            "Sök Tak" => "#6b7280",
+            _ => "transparent"
+        };
+    }
+}
+

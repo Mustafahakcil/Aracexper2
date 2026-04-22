@@ -1,0 +1,173 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Mustafa HAK\u00C7IL\\Desktop\\Aracexper2\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{01D576F6-852F-40EC-850C-ADC9FB40FB03}|Aracexper\\Aracexper2.csproj|c:\\users\\mustafa hak\u00E7il\\desktop\\aracexper2\\aracexper\\pages\\ekspertizgiris.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{01D576F6-852F-40EC-850C-ADC9FB40FB03}|Aracexper\\Aracexper2.csproj|solutionrelative:aracexper\\pages\\ekspertizgiris.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{01D576F6-852F-40EC-850C-ADC9FB40FB03}|Aracexper\\Aracexper2.csproj|c:\\users\\mustafa hak\u00E7il\\desktop\\aracexper2\\aracexper\\models\\arackayit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{01D576F6-852F-40EC-850C-ADC9FB40FB03}|Aracexper\\Aracexper2.csproj|solutionrelative:aracexper\\models\\arackayit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{01D576F6-852F-40EC-850C-ADC9FB40FB03}|Aracexper\\Aracexper2.csproj|c:\\users\\mustafa hak\u00E7il\\desktop\\aracexper2\\aracexper\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{01D576F6-852F-40EC-850C-ADC9FB40FB03}|Aracexper\\Aracexper2.csproj|solutionrelative:aracexper\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{01D576F6-852F-40EC-850C-ADC9FB40FB03}|Aracexper\\Aracexper2.csproj|c:\\users\\mustafa hak\u00E7il\\desktop\\aracexper2\\aracexper\\pages\\aracekspertiz.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{01D576F6-852F-40EC-850C-ADC9FB40FB03}|Aracexper\\Aracexper2.csproj|solutionrelative:aracexper\\pages\\aracekspertiz.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{01D576F6-852F-40EC-850C-ADC9FB40FB03}|Aracexper\\Aracexper2.csproj|c:\\users\\mustafa hak\u00E7il\\desktop\\aracexper2\\aracexper\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{01D576F6-852F-40EC-850C-ADC9FB40FB03}|Aracexper\\Aracexper2.csproj|solutionrelative:aracexper\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{01D576F6-852F-40EC-850C-ADC9FB40FB03}|Aracexper\\Aracexper2.csproj|c:\\users\\mustafa hak\u00E7il\\desktop\\aracexper2\\aracexper\\pages\\kayitliaraclar.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{01D576F6-852F-40EC-850C-ADC9FB40FB03}|Aracexper\\Aracexper2.csproj|solutionrelative:aracexper\\pages\\kayitliaraclar.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{01D576F6-852F-40EC-850C-ADC9FB40FB03}|Aracexper\\Aracexper2.csproj|c:\\users\\mustafa hak\u00E7il\\desktop\\aracexper2\\aracexper\\servis\\arackayitservis.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{01D576F6-852F-40EC-850C-ADC9FB40FB03}|Aracexper\\Aracexper2.csproj|solutionrelative:aracexper\\servis\\arackayitservis.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{01D576F6-852F-40EC-850C-ADC9FB40FB03}|Aracexper\\Aracexper2.csproj|c:\\users\\mustafa hak\u00E7il\\desktop\\aracexper2\\aracexper\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{01D576F6-852F-40EC-850C-ADC9FB40FB03}|Aracexper\\Aracexper2.csproj|solutionrelative:aracexper\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{01D576F6-852F-40EC-850C-ADC9FB40FB03}|Aracexper\\Aracexper2.csproj|c:\\users\\mustafa hak\u00E7il\\desktop\\aracexper2\\aracexper\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{01D576F6-852F-40EC-850C-ADC9FB40FB03}|Aracexper\\Aracexper2.csproj|solutionrelative:aracexper\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "site.css",
+              "DocumentMoniker": "C:\\Users\\Mustafa HAK\u00C7IL\\Desktop\\Aracexper2\\Aracexper\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "Aracexper\\wwwroot\\css\\site.css",
+              "ToolTip": "C:\\Users\\Mustafa HAK\u00C7IL\\Desktop\\Aracexper2\\Aracexper\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "Aracexper\\wwwroot\\css\\site.css",
+              "ViewState": "AgIAAD4BAAAAAAAAAAAAAFkBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-04-06T23:42:27.491Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "EkspertizGiris.razor",
+              "DocumentMoniker": "C:\\Users\\Mustafa HAK\u00C7IL\\Desktop\\Aracexper2\\Aracexper\\Pages\\EkspertizGiris.razor",
+              "RelativeDocumentMoniker": "Aracexper\\Pages\\EkspertizGiris.razor",
+              "ToolTip": "C:\\Users\\Mustafa HAK\u00C7IL\\Desktop\\Aracexper2\\Aracexper\\Pages\\EkspertizGiris.razor",
+              "RelativeToolTip": "Aracexper\\Pages\\EkspertizGiris.razor",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAQwK0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-06T23:43:12.035Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "index.html",
+              "DocumentMoniker": "C:\\Users\\Mustafa HAK\u00C7IL\\Desktop\\Aracexper2\\Aracexper\\wwwroot\\index.html",
+              "RelativeDocumentMoniker": "Aracexper\\wwwroot\\index.html",
+              "ToolTip": "C:\\Users\\Mustafa HAK\u00C7IL\\Desktop\\Aracexper2\\Aracexper\\wwwroot\\index.html",
+              "RelativeToolTip": "Aracexper\\wwwroot\\index.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-04-07T22:20:27.674Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AracKayitServis.cs",
+              "DocumentMoniker": "C:\\Users\\Mustafa HAK\u00C7IL\\Desktop\\Aracexper2\\Aracexper\\Servis\\AracKayitServis.cs",
+              "RelativeDocumentMoniker": "Aracexper\\Servis\\AracKayitServis.cs",
+              "ToolTip": "C:\\Users\\Mustafa HAK\u00C7IL\\Desktop\\Aracexper2\\Aracexper\\Servis\\AracKayitServis.cs",
+              "RelativeToolTip": "Aracexper\\Servis\\AracKayitServis.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-06T23:43:21.145Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "KayitliAraclar.razor",
+              "DocumentMoniker": "C:\\Users\\Mustafa HAK\u00C7IL\\Desktop\\Aracexper2\\Aracexper\\Pages\\KayitliAraclar.razor",
+              "RelativeDocumentMoniker": "Aracexper\\Pages\\KayitliAraclar.razor",
+              "ToolTip": "C:\\Users\\Mustafa HAK\u00C7IL\\Desktop\\Aracexper2\\Aracexper\\Pages\\KayitliAraclar.razor",
+              "RelativeToolTip": "Aracexper\\Pages\\KayitliAraclar.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-06T23:43:14.434Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Home.razor",
+              "DocumentMoniker": "C:\\Users\\Mustafa HAK\u00C7IL\\Desktop\\Aracexper2\\Aracexper\\Pages\\Home.razor",
+              "RelativeDocumentMoniker": "Aracexper\\Pages\\Home.razor",
+              "ToolTip": "C:\\Users\\Mustafa HAK\u00C7IL\\Desktop\\Aracexper2\\Aracexper\\Pages\\Home.razor",
+              "RelativeToolTip": "Aracexper\\Pages\\Home.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-06T23:43:13.575Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AracEkspertiz.razor",
+              "DocumentMoniker": "C:\\Users\\Mustafa HAK\u00C7IL\\Desktop\\Aracexper2\\Aracexper\\Pages\\AracEkspertiz.razor",
+              "RelativeDocumentMoniker": "Aracexper\\Pages\\AracEkspertiz.razor",
+              "ToolTip": "C:\\Users\\Mustafa HAK\u00C7IL\\Desktop\\Aracexper2\\Aracexper\\Pages\\AracEkspertiz.razor",
+              "RelativeToolTip": "Aracexper\\Pages\\AracEkspertiz.razor",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAAG0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-06T23:43:06.018Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "NavMenu.razor",
+              "DocumentMoniker": "C:\\Users\\Mustafa HAK\u00C7IL\\Desktop\\Aracexper2\\Aracexper\\Layout\\NavMenu.razor",
+              "RelativeDocumentMoniker": "Aracexper\\Layout\\NavMenu.razor",
+              "ToolTip": "C:\\Users\\Mustafa HAK\u00C7IL\\Desktop\\Aracexper2\\Aracexper\\Layout\\NavMenu.razor",
+              "RelativeToolTip": "Aracexper\\Layout\\NavMenu.razor",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABoAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-06T23:42:44.695Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AracKayit.cs",
+              "DocumentMoniker": "C:\\Users\\Mustafa HAK\u00C7IL\\Desktop\\Aracexper2\\Aracexper\\Models\\AracKayit.cs",
+              "RelativeDocumentMoniker": "Aracexper\\Models\\AracKayit.cs",
+              "ToolTip": "C:\\Users\\Mustafa HAK\u00C7IL\\Desktop\\Aracexper2\\Aracexper\\Models\\AracKayit.cs",
+              "RelativeToolTip": "Aracexper\\Models\\AracKayit.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-06T23:42:51.034Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
